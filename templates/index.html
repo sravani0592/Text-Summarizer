@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Summarizer</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static',filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Text Summarizer</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            placeholder="Enter Paragraph Here..."
+            required>{{input_text}}</textarea>
+
+        <button type="submit">
+            Summarize
+        </button>
+
+    </form>
+
+    {% if summary %}
+
+    <div class="result">
+
+        <h2>Summary</h2>
+
+        <p>{{summary}}</p>
+
+        <h2>Classification</h2>
+
+        <p>{{classification}}</p>
+
+        <h2>Fuzzy Similarity</h2>
+
+        <p>{{similarity}}%</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
